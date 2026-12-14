@@ -12,7 +12,7 @@ import javafx.scene.control.*;
 import java.util.List;
 import java.util.Locale;
 
-public class HelloController {
+public class SafeBagController {
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final List<String> ESTADOS = List.of("Recibido", "En custodia", "Listo para retiro", "Retirado");
