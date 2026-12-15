@@ -201,11 +201,19 @@ public class SafeBagController {
             mostrarMensaje("Selecciona un equipaje de la tabla para eliminar.");
             return;
         }
-        equipajes.remove(seleccionado);
-        if (equipajeEnEdicion != null && equipajeEnEdicion.getCodigo().equals(seleccionado.getCodigo())) {
+        try
+        {
+            dao.eliminar(seleccionado.getCodigo());
+        }catch (PersistenciaException e)
+        {
+            mostrarMensaje(e.getMessage());
+            return;
+        }
+        if (equipajeEnEdicion != null && equipajeEnEdicion.getCodigo().equals(seleccionado.getCodigo()))
+        {
             limpiarFormulario();
         }
-        actualizarCupos();
+        cargarEquipajes();
         mostrarMensaje(describir(seleccionado) + " eliminado correctamente.");
     }
 
@@ -222,9 +230,16 @@ public class SafeBagController {
             return;
         }
         String nuevoEstado = ESTADOS.get(indice + 1);
+        String estadoAnterior = seleccionado.getEstado();
         seleccionado.setEstado(nuevoEstado);
-        tabla.refresh();
-        actualizarCupos();
+        try {
+            dao.actualizar(seleccionado);
+        } catch (PersistenciaException e) {
+            seleccionado.setEstado(estadoAnterior);
+            mostrarMensaje(e.getMessage());
+            return;
+        }
+        cargarEquipajes();
         mostrarMensaje("Estado de " + seleccionado.getCodigo() + " actualizado a: " + nuevoEstado + ".");
     }
 
