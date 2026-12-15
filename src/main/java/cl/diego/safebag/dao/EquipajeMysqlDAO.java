@@ -49,19 +49,146 @@ public class EquipajeMysqlDAO implements EquipajeDAO {
     @Override
     public void insertar(Equipaje equipaje) throws PersistenciaException
     {
-        throw new PersistenciaException("Pendiente");
+        String sql = """
+                INSERT INTO equipaje (id_tipo, id_cliente, descripcion, peso, horas_custodia, estado,
+                                      tiene_candado, compartimentos, tamano, tiene_ruedas,
+                                      categoria, es_fragil, codigo)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+
+        try
+        {
+            guardar(sql, equipaje);
+        }catch (SQLException e)
+        {
+            throw error("registrar el equipaje", e);
+        }
+    }
+
+    private int guardar(String sqlEquipaje, Equipaje equipaje) throws SQLException
+    {
+        try (Connection conexion = ConexionBD.getConnection())
+        {
+            conexion.setAutoCommit(false);
+            try(PreparedStatement sentencia = conexion.prepareStatement(sqlEquipaje))
+            {
+                guardarCliente(conexion, equipaje.getCliente());
+                asignarDatos(sentencia, equipaje);
+                int filas = sentencia.executeUpdate();
+                if(filas > 0)
+                {
+                    conexion.commit();
+                }else
+                {
+                    conexion.rollback();
+                }
+                return filas;
+            }catch (SQLException e)
+            {
+                conexion.rollback();
+                throw e;
+            }
+        }
+    }
+
+    private void guardarCliente(Connection conexion, Cliente cliente) throws SQLException
+    {
+        String sql = """
+                INSERT INTO cliente (identificador, nombre, telefono)
+                VALUES (?,?,?)
+                ON DUPLICATE KEY UPDATE nombre = ?, telefono = ?
+                """;
+
+        try (PreparedStatement sentencia = conexion.prepareStatement(sql))
+        {
+            sentencia.setString(1, cliente.getIdentificador());
+            sentencia.setString(2, cliente.getNombre());
+            sentencia.setString(3, cliente.getTelefono());
+            sentencia.setString(4, cliente.getNombre());
+            sentencia.setString(5, cliente.getTelefono());
+            sentencia.executeUpdate();
+        }
+    }
+
+    private void asignarDatos(PreparedStatement sentencia, Equipaje equipaje) throws SQLException
+    {
+        sentencia.setString(2, equipaje.getCliente().getIdentificador());
+        sentencia.setString(3, equipaje.getDescripcion());
+        sentencia.setDouble(4, equipaje.getPeso());
+        sentencia.setInt(5, equipaje.getHorasCustodia());
+        sentencia.setString(6, equipaje.getEstado());
+
+        sentencia.setNull(7, Types.BOOLEAN);
+        sentencia.setNull(8, Types.INTEGER);
+        sentencia.setNull(9, Types.VARCHAR);
+        sentencia.setNull(10,Types.BOOLEAN);
+        sentencia.setNull(11,Types.VARCHAR);
+        sentencia.setNull(12,Types.BOOLEAN);
+        sentencia.setString(13, equipaje.getCodigo());
+
+        if(equipaje instanceof Mochila mochila)
+        {
+            sentencia.setInt(1, MOCHILA);
+            sentencia.setBoolean(7, mochila.isTieneCandado());
+            sentencia.setInt(8, mochila.getCompartimentos());
+        } else if (equipaje instanceof Maleta maleta)
+        {
+            sentencia.setInt(1, MALETA);
+            sentencia.setString(9, maleta.getTamano());
+            sentencia.setBoolean(10, maleta.isTieneRuedas());
+        } else if (equipaje instanceof Especial especial)
+        {
+            sentencia.setInt(1, ESPECIAL);
+            sentencia.setString(11, especial.getCategoria());
+            sentencia.setBoolean(12, especial.isEsFragil());
+        }else
+        {
+            throw new SQLException("Tipo de equipaje fuera del catálogo esperado.");
+        }
     }
 
     @Override
     public void actualizar(Equipaje equipaje) throws PersistenciaException
     {
-        throw new PersistenciaException("Pendiente");
+        String sql = """
+                UPDATE equipaje
+                SET id_tipo = ?, id_cliente = ?, descripcion = ?, peso = ?, horas_custodia = ?, estado = ?,
+                    tiene_candado = ?, compartimientos = ?, tamano = ?, tiene_ruedas = ?,
+                    categoria = ?, es_fragil = ?
+                WHERE codigo = ?
+                """;
+
+        try
+        {
+            if (guardar(sql, equipaje) == 0)
+            {
+                throw new PersistenciaException(
+                        "No se pudo actualizar: no existe el equipaje " + equipaje.getCodigo() + ".");
+            }
+        } catch (SQLException e)
+        {
+            throw error("actualizar el equipaje", e);
+        }
     }
 
     @Override
     public void eliminar(String codigo) throws PersistenciaException
     {
-        throw new PersistenciaException("Pendiente");
+        String sql = "DELETE FROM equipaje WHERE codigo = ?";
+
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement sentencia = conexion.prepareStatement(sql))
+        {
+            sentencia.setString(1, codigo);
+
+            if(sentencia.executeUpdate() == 0)
+            {
+                throw new PersistenciaException("No se pudo eliminar: no existe el equipaje " + codigo + ".");
+            }
+        }catch (SQLException e)
+        {
+            throw error("eliminar el equipaje", e);
+        }
     }
 
     @Override
