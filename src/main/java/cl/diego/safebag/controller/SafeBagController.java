@@ -83,9 +83,9 @@ public class SafeBagController {
 
         colSeguro.setCellValueFactory(c -> {
             if (c.getValue() instanceof Asegurable asegurable) {
-                return new SimpleStringProperty(formatearMonto(asegurable.calcularMontoSeguro()));
+                return new SimpleStringProperty("Cubre " + formatearMonto(asegurable.calcularMontoSeguro()));
             }
-            return new SimpleStringProperty("No aplica");
+            return new SimpleStringProperty("Sin seguro");
         });
 
         colTotal.setCellValueFactory(c ->

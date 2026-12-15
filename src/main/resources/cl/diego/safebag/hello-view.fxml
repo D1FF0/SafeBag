@@ -124,7 +124,7 @@
           <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="140.0"/>
           <TableColumn fx:id="colCliente" text="Cliente" prefWidth="120.0"/>
           <TableColumn fx:id="colHoras" text="Horas" prefWidth="60.0"/>
-          <TableColumn fx:id="colSeguro" text="Seguro" prefWidth="85.0"/>
+          <TableColumn fx:id="colSeguro" text="Cobertura Seguro" prefWidth="85.0"/>
           <TableColumn fx:id="colTotal" text="Total" prefWidth="85.0"/>
           <TableColumn fx:id="colEstado" text="Estado" prefWidth="110.0"/>
         </columns>
