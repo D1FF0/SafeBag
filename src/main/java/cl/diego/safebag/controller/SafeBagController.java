@@ -9,6 +9,10 @@ import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import cl.diego.safebag.dao.EquipajeDAO;
+import cl.diego.safebag.dao.EquipajeMysqlDAO;
+import cl.diego.safebag.dao.PersistenciaException;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -57,6 +61,7 @@ public class SafeBagController {
 
     @FXML private Label lblMensaje;
 
+    private final EquipajeDAO dao = new EquipajeMysqlDAO();
     private Equipaje equipajeEnEdicion;
     private final ObservableList<Equipaje> equipajes = FXCollections.observableArrayList();
     private FilteredList<Equipaje> equipajesFiltrados;
@@ -98,6 +103,19 @@ public class SafeBagController {
 
         limpiarFormulario();
         actualizarCupos();
+        cargarEquipajes();
+    }
+
+    private void cargarEquipajes()
+    {
+        try
+        {
+            equipajes.setAll(dao.obtenerTodos());
+            actualizarCupos();
+        } catch (PersistenciaException e)
+        {
+            mostrarMensaje(e.getMessage());
+        }
     }
 
 
