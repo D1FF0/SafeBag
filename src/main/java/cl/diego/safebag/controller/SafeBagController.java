@@ -250,18 +250,18 @@ public class SafeBagController {
             mostrarMensaje("Ingresa un RUT o Pasaporte para buscar.");
             return;
         }
-        equipajes.stream()
-                .map(Equipaje::getCliente)
-                .filter(c -> c.getIdentificador().equalsIgnoreCase(rut))
-                .findFirst()
-                .ifPresentOrElse(
-                        c -> {
-                            txtNombreCliente.setText(c.getNombre());
-                            txtTelefonoCliente.setText(c.getTelefono());
-                            mostrarMensaje("Cliente encontrado: " + c.getNombre());
-                        },
-                        () -> mostrarMensaje("Cliente nuevo. Completa su nombre y teléfono.")
-                );
+        try {
+            dao.buscarCliente(rut).ifPresentOrElse(
+                    c -> {
+                        txtNombreCliente.setText(c.getNombre());
+                        txtTelefonoCliente.setText(c.getTelefono());
+                        mostrarMensaje("Cliente encontrado: " + c.getNombre());
+                    },
+                    () -> mostrarMensaje("Cliente nuevo. Completa su nombre y teléfono.")
+            );
+        } catch (PersistenciaException e) {
+            mostrarMensaje(e.getMessage());
+        }
     }
 
 
