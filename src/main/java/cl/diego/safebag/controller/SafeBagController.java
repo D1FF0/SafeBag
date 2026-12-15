@@ -1,6 +1,9 @@
 package cl.diego.safebag.controller;
 
+import cl.diego.safebag.dao.EquipajeMysqlDAO;
+import cl.diego.safebag.dao.PersistenciaException;
 import cl.diego.safebag.model.*;
+import cl.diego.safebag.repository.EquipajeRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -9,12 +12,9 @@ import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import cl.diego.safebag.dao.EquipajeDAO;
-import cl.diego.safebag.dao.EquipajeMysqlDAO;
-import cl.diego.safebag.dao.PersistenciaException;
-
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 public class SafeBagController {
 
@@ -25,11 +25,9 @@ public class SafeBagController {
     @FXML private Label lblCuposMaletas;
     @FXML private Label lblCuposEspeciales;
 
-
     @FXML private TextField txtRutCliente;
     @FXML private TextField txtNombreCliente;
     @FXML private TextField txtTelefonoCliente;
-
 
     @FXML private TextField txtCodigo;
     @FXML private TextField txtDescripcion;
@@ -61,7 +59,7 @@ public class SafeBagController {
 
     @FXML private Label lblMensaje;
 
-    private final EquipajeDAO dao = new EquipajeMysqlDAO();
+    private final EquipajeRepository repository = new EquipajeRepository(new EquipajeMysqlDAO());
     private Equipaje equipajeEnEdicion;
     private final ObservableList<Equipaje> equipajes = FXCollections.observableArrayList();
     private FilteredList<Equipaje> equipajesFiltrados;
@@ -95,6 +93,22 @@ public class SafeBagController {
 
         tabla.setPlaceholder(new Label("No hay equipajes registrados para mostrar."));
 
+        tabla.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(Equipaje item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().removeAll("fila-recibido", "fila-custodia", "fila-listo", "fila-retirado");
+                if (!empty && item != null && item.getEstado() != null) {
+                    switch (item.getEstado()) {
+                        case "Recibido" -> getStyleClass().add("fila-recibido");
+                        case "En custodia" -> getStyleClass().add("fila-custodia");
+                        case "Listo para retiro" -> getStyleClass().add("fila-listo");
+                        case "Retirado" -> getStyleClass().add("fila-retirado");
+                    }
+                }
+            }
+        });
+
         equipajesFiltrados = new FilteredList<>(equipajes, p -> true);
         tabla.setItems(equipajesFiltrados);
 
@@ -106,18 +120,15 @@ public class SafeBagController {
         cargarEquipajes();
     }
 
-    private void cargarEquipajes()
-    {
-        try
-        {
-            equipajes.setAll(dao.obtenerTodos());
+    private void cargarEquipajes() {
+        try {
+            equipajes.setAll(repository.listarTodos());
             actualizarCupos();
-        } catch (PersistenciaException e)
-        {
+            tabla.refresh();
+        } catch (PersistenciaException e) {
             mostrarMensaje(e.getMessage());
         }
     }
-
 
     @FXML
     private void onRegistrar() {
@@ -129,18 +140,17 @@ public class SafeBagController {
             return;
         }
 
-        try
-        {
+        try {
             if (equipajeEnEdicion == null) {
                 validarReglasDeNegocio(equipaje);
-                dao.insertar(equipaje);
+                repository.registrar(equipaje);
                 cargarEquipajes();
                 limpiarFormulario();
                 mostrarMensaje(describir(equipaje) + " registrado correctamente.");
             } else {
                 equipaje.setCodigo(equipajeEnEdicion.getCodigo());
                 equipaje.setEstado(equipajeEnEdicion.getEstado());
-                dao.actualizar(equipaje);
+                repository.actualizar(equipaje);
                 cargarEquipajes();
                 limpiarFormulario();
                 mostrarMensaje(describir(equipaje) + " actualizado correctamente.");
@@ -201,16 +211,26 @@ public class SafeBagController {
             mostrarMensaje("Selecciona un equipaje de la tabla para eliminar.");
             return;
         }
-        try
-        {
-            dao.eliminar(seleccionado.getCodigo());
-        }catch (PersistenciaException e)
-        {
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar equipaje " + seleccionado.getCodigo() + "?");
+        confirmacion.setContentText("Se eliminará el registro de " + seleccionado.getDescripcion()
+                + " perteneciente a " + seleccionado.getCliente().getNombre() + ".");
+
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
+            mostrarMensaje("Eliminación cancelada.");
+            return;
+        }
+
+        try {
+            repository.eliminar(seleccionado.getCodigo());
+        } catch (PersistenciaException e) {
             mostrarMensaje(e.getMessage());
             return;
         }
-        if (equipajeEnEdicion != null && equipajeEnEdicion.getCodigo().equals(seleccionado.getCodigo()))
-        {
+        if (equipajeEnEdicion != null && equipajeEnEdicion.getCodigo().equals(seleccionado.getCodigo())) {
             limpiarFormulario();
         }
         cargarEquipajes();
@@ -233,7 +253,7 @@ public class SafeBagController {
         String estadoAnterior = seleccionado.getEstado();
         seleccionado.setEstado(nuevoEstado);
         try {
-            dao.actualizar(seleccionado);
+            repository.actualizar(seleccionado);
         } catch (PersistenciaException e) {
             seleccionado.setEstado(estadoAnterior);
             mostrarMensaje(e.getMessage());
@@ -251,7 +271,7 @@ public class SafeBagController {
             return;
         }
         try {
-            dao.buscarCliente(rut).ifPresentOrElse(
+            repository.buscarCliente(rut).ifPresentOrElse(
                     c -> {
                         txtNombreCliente.setText(c.getNombre());
                         txtTelefonoCliente.setText(c.getTelefono());
@@ -263,7 +283,6 @@ public class SafeBagController {
             mostrarMensaje(e.getMessage());
         }
     }
-
 
     private Equipaje crearEquipajeDesdeFormulario() {
         String tipo = cbTipo.getValue();

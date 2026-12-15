@@ -22,6 +22,14 @@ public abstract class Equipaje {
 
     public abstract double calcularCosto();
 
+    public double calcularCosto(double porcentajeDescuento) {
+        double costoBase = calcularCosto();
+        if (porcentajeDescuento <= 0) {
+            return costoBase;
+        }
+        return costoBase - (costoBase * (porcentajeDescuento / 100.0));
+    }
+
     public String getCodigo() {
         return codigo;
     }
