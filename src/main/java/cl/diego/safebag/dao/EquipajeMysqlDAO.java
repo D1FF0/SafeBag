@@ -194,7 +194,26 @@ public class EquipajeMysqlDAO implements EquipajeDAO {
     @Override
     public Optional<Cliente> buscarCliente(String identificador) throws PersistenciaException
     {
-        throw new PersistenciaException("Pendiente");
+        String sql = "SELECT identificador, nombre, telefono FROM cliente WHERE identificador = ?";
+
+        try(Connection conexion = ConexionBD.getConnection();
+            PreparedStatement sentencia = conexion.prepareStatement(sql))
+        {
+            sentencia.setString(1, identificador);
+
+            try(ResultSet fila = sentencia.executeQuery())
+            {
+                if (fila.next())
+                {
+                    return Optional.of(new Cliente(fila.getString("identificador"),
+                            fila.getString("nombre"), fila.getString("telefono")));
+                }
+                return Optional.empty();
+            }
+        }catch (SQLException e)
+        {
+            throw error("buscar el cliente", e);
+        }
     }
 
     private Equipaje leerEquipaje(ResultSet fila) throws SQLException
