@@ -129,23 +129,23 @@ public class SafeBagController {
             return;
         }
 
-        try {
+        try
+        {
             if (equipajeEnEdicion == null) {
                 validarReglasDeNegocio(equipaje);
-                equipajes.add(equipaje);
-                actualizarCupos();
+                dao.insertar(equipaje);
+                cargarEquipajes();
                 limpiarFormulario();
                 mostrarMensaje(describir(equipaje) + " registrado correctamente.");
             } else {
                 equipaje.setCodigo(equipajeEnEdicion.getCodigo());
                 equipaje.setEstado(equipajeEnEdicion.getEstado());
-                int indice = equipajes.indexOf(equipajeEnEdicion);
-                equipajes.set(indice, equipaje);
-                actualizarCupos();
+                dao.actualizar(equipaje);
+                cargarEquipajes();
                 limpiarFormulario();
                 mostrarMensaje(describir(equipaje) + " actualizado correctamente.");
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) {
             mostrarMensaje(e.getMessage());
         }
     }
