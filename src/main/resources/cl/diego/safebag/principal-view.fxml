@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="16.0"
+      stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.diego.safebag.controller.SafeBagController">
+  <padding>
+    <Insets bottom="20.0" left="24.0" right="24.0" top="20.0"/>
+  </padding>
+
+  <BorderPane>
+    <left>
+      <Region prefWidth="340.0" BorderPane.alignment="CENTER_LEFT"/>
+    </left>
+
+    <center>
+      <VBox alignment="CENTER" spacing="2.0" BorderPane.alignment="CENTER">
+        <Label text="SafeBag" styleClass="titulo-principal"/>
+        <Label text="Custodia de Equipaje" styleClass="subtitulo"/>
+      </VBox>
+    </center>
+
+    <right>
+      <HBox spacing="10.0" alignment="CENTER_RIGHT" BorderPane.alignment="CENTER_RIGHT">
+        <Label fx:id="lblCuposMochilas" text="Mochilas: 0/25" styleClass="pildora-cupo"/>
+        <Label fx:id="lblCuposMaletas" text="Maletas: 0/20" styleClass="pildora-cupo"/>
+        <Label fx:id="lblCuposEspeciales" text="Especiales: 0/10" styleClass="pildora-cupo"/>
+      </HBox>
+    </right>
+  </BorderPane>
+
+  <VBox spacing="12.0" VBox.vgrow="ALWAYS" styleClass="tarjeta">
+
+    <HBox spacing="12.0" alignment="CENTER_LEFT">
+      <Label text="Buscar:" styleClass="etiqueta-negrita"/>
+      <TextField fx:id="txtBuscar" promptText="Código, RUT o Nombre..." prefWidth="240.0" styleClass="campo-texto"/>
+      <Label text="Estado:" styleClass="etiqueta-negrita"/>
+      <ComboBox fx:id="cbFiltroEstado" prefWidth="160.0" styleClass="campo-texto"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="+ Nuevo Equipaje" onAction="#onNuevoEquipaje" styleClass="btn-primario"/>
+    </HBox>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS" styleClass="tabla-equipajes">
+      <columns>
+        <TableColumn fx:id="colCodigo" text="Código" prefWidth="95.0"/>
+        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105.0"/>
+        <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="220.0"/>
+        <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180.0"/>
+        <TableColumn fx:id="colHoras" text="Horas" prefWidth="80.0"/>
+        <TableColumn fx:id="colSeguro" text="Cobertura Seguro" prefWidth="125.0"/>
+        <TableColumn fx:id="colTotal" text="Total" prefWidth="115.0"/>
+        <TableColumn fx:id="colEstado" text="Estado" prefWidth="140.0"/>
+      </columns>
+    </TableView>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+      <Button text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-primario"/>
+      <Button text="Editar" onAction="#onEditar" styleClass="btn-secundario"/>
+      <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-peligro"/>
+    </HBox>
+  </VBox>
+
+  <Label fx:id="lblMensaje" text="" maxWidth="Infinity" styleClass="barra-mensaje"/>
+</VBox>
