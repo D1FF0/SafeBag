@@ -12,59 +12,60 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox alignment="TOP_CENTER" spacing="16.0"
-      stylesheets="@estilos.css"
+      style="-fx-background-color: #f8fafc; -fx-font-family: 'Segoe UI', sans-serif;"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.diego.safebag.controller.SafeBagController">
   <padding>
     <Insets bottom="20.0" left="24.0" right="24.0" top="20.0"/>
   </padding>
 
-  <!-- ENCABEZADO: TÍTULO CENTRADO Y CUPOS A LA DERECHA -->
   <BorderPane>
-    <left>
-      <Region prefWidth="340.0" BorderPane.alignment="CENTER_LEFT"/>
-    </left>
-
     <center>
       <VBox alignment="CENTER" spacing="2.0" BorderPane.alignment="CENTER">
-        <Label text="SafeBag" styleClass="titulo-principal"/>
-        <Label text="Sistema de Gestión y Custodia de Equipaje" styleClass="subtitulo"/>
+        <Label text="SafeBag" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+        <Label text="Custodia de Equipaje" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
       </VBox>
     </center>
 
     <right>
       <HBox spacing="10.0" alignment="CENTER_RIGHT" BorderPane.alignment="CENTER_RIGHT">
-        <Label fx:id="lblCuposMochilas" text="Mochilas: 0/25" styleClass="pildora-cupo"/>
-        <Label fx:id="lblCuposMaletas" text="Maletas: 0/20" styleClass="pildora-cupo"/>
-        <Label fx:id="lblCuposEspeciales" text="Especiales: 0/10" styleClass="pildora-cupo"/>
+        <Label fx:id="lblCuposMochilas" text="Mochilas: 0/25"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 12; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+        <Label fx:id="lblCuposMaletas" text="Maletas: 0/20"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 12; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+        <Label fx:id="lblCuposEspeciales" text="Especiales: 0/10"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 12; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
       </HBox>
     </right>
   </BorderPane>
 
-  <!-- CONTENEDOR PRINCIPAL -->
   <HBox spacing="20.0" VBox.vgrow="ALWAYS">
 
-    <!-- TARJETA IZQUIERDA: FORMULARIO -->
-    <VBox spacing="10.0" prefWidth="360.0" styleClass="tarjeta">
+    <VBox spacing="10.0" prefWidth="360.0"
+          style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16;">
+
       <GridPane hgap="10.0" vgap="8.0">
         <Label text="DATOS DEL CLIENTE" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2"
-               styleClass="seccion-titulo"/>
+               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
 
-        <Label text="RUT/Pasaporte" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="etiqueta"/>
+        <Label text="RUT/Pasaporte" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
         <HBox spacing="6.0" GridPane.rowIndex="1" GridPane.columnIndex="1">
-          <TextField fx:id="txtRutCliente" prefWidth="128.0" styleClass="campo-texto"/>
-          <Button text="Buscar" onAction="#onBuscarCliente" styleClass="btn-secundario"/>
+          <TextField fx:id="txtRutCliente" prefWidth="128.0"
+                     style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
+          <Button text="Buscar" onAction="#onBuscarCliente"
+                  style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-border-color: #cbd5e1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;"/>
         </HBox>
 
-        <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtNombreCliente" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtNombreCliente" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
 
-        <Label text="Teléfono" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtTelefonoCliente" promptText="9 dígitos" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Teléfono" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtTelefonoCliente" promptText="9 dígitos" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
 
         <Separator GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2">
           <GridPane.margin>
@@ -73,56 +74,72 @@
         </Separator>
 
         <Label text="DATOS DEL EQUIPAJE" GridPane.rowIndex="5" GridPane.columnIndex="0" GridPane.columnSpan="2"
-               styleClass="seccion-titulo"/>
+               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
 
-        <Label text="Código" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtCodigo" promptText="BAG-001" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Código" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtCodigo" promptText="BAG-001" GridPane.rowIndex="6" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
 
-        <Label text="Descripción" GridPane.rowIndex="7" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtDescripcion" GridPane.rowIndex="7" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Descripción" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtDescripcion" GridPane.rowIndex="7" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
 
-        <Label text="Peso (kg)" GridPane.rowIndex="8" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtPeso" promptText="0.5 - 50.0" GridPane.rowIndex="8" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Peso (kg)" GridPane.rowIndex="8" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtPeso" promptText="0.5 - 50.0" GridPane.rowIndex="8" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
 
-        <Label text="Horas" GridPane.rowIndex="9" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtHoras" promptText="1 - 720" GridPane.rowIndex="9" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Horas" GridPane.rowIndex="9" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtHoras" promptText="1 - 720" GridPane.rowIndex="9" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
 
-        <Label text="Tipo" GridPane.rowIndex="10" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <ComboBox fx:id="cbTipo" prefWidth="195.0" GridPane.rowIndex="10" GridPane.columnIndex="1" styleClass="campo-texto"/>
+        <Label text="Tipo" GridPane.rowIndex="10" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <ComboBox fx:id="cbTipo" prefWidth="195.0" GridPane.rowIndex="10" GridPane.columnIndex="1"
+                  style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5; -fx-background-color: #ffffff;"/>
 
-        <Label text="Compartimentos" GridPane.rowIndex="11" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <TextField fx:id="txtCompartimentos" promptText="1 - 10" GridPane.rowIndex="11" GridPane.columnIndex="1" styleClass="campo-texto"/>
-        <CheckBox fx:id="chkCandado" text="Tiene candado propio" GridPane.rowIndex="12" GridPane.columnIndex="1" styleClass="etiqueta"/>
+        <Label text="Compartimentos" GridPane.rowIndex="11" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <TextField fx:id="txtCompartimentos" promptText="1 - 10" GridPane.rowIndex="11" GridPane.columnIndex="1"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
+        <CheckBox fx:id="chkCandado" text="Tiene candado propio" GridPane.rowIndex="12" GridPane.columnIndex="1"
+                  style="-fx-text-fill: #334155;"/>
 
-        <Label text="Tamaño" GridPane.rowIndex="13" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <ComboBox fx:id="cbTamano" prefWidth="195.0" GridPane.rowIndex="13" GridPane.columnIndex="1" styleClass="campo-texto"/>
-        <CheckBox fx:id="chkRuedas" text="Tiene ruedas" GridPane.rowIndex="14" GridPane.columnIndex="1" styleClass="etiqueta"/>
+        <Label text="Tamaño" GridPane.rowIndex="13" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <ComboBox fx:id="cbTamano" prefWidth="195.0" GridPane.rowIndex="13" GridPane.columnIndex="1"
+                  style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5; -fx-background-color: #ffffff;"/>
+        <CheckBox fx:id="chkRuedas" text="Tiene ruedas" GridPane.rowIndex="14" GridPane.columnIndex="1"
+                  style="-fx-text-fill: #334155;"/>
 
-        <Label text="Categoría" GridPane.rowIndex="15" GridPane.columnIndex="0" styleClass="etiqueta"/>
-        <ComboBox fx:id="cbCategoria" prefWidth="195.0" GridPane.rowIndex="15" GridPane.columnIndex="1" styleClass="campo-texto"/>
-        <CheckBox fx:id="chkFragil" text="Es frágil" GridPane.rowIndex="16" GridPane.columnIndex="1" styleClass="etiqueta"/>
+        <Label text="Categoría" GridPane.rowIndex="15" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+        <ComboBox fx:id="cbCategoria" prefWidth="195.0" GridPane.rowIndex="15" GridPane.columnIndex="1"
+                  style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5; -fx-background-color: #ffffff;"/>
+        <CheckBox fx:id="chkFragil" text="Es frágil" GridPane.rowIndex="16" GridPane.columnIndex="1"
+                  style="-fx-text-fill: #334155;"/>
 
         <HBox spacing="10.0" GridPane.rowIndex="17" GridPane.columnIndex="0" GridPane.columnSpan="2">
           <GridPane.margin>
             <Insets top="8.0"/>
           </GridPane.margin>
-          <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar" prefWidth="145.0" styleClass="btn-primario"/>
-          <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" prefWidth="105.0" styleClass="btn-secundario"/>
+          <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar" prefWidth="145.0"
+                  style="-fx-background-color: #059669; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand;"/>
+          <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" prefWidth="105.0"
+                  style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand;"/>
         </HBox>
       </GridPane>
     </VBox>
 
-    <!-- TARJETA DERECHA: FILTROS, TABLA Y ACCIONES -->
-    <VBox spacing="12.0" HBox.hgrow="ALWAYS" styleClass="tarjeta">
+    <VBox spacing="12.0" HBox.hgrow="ALWAYS"
+          style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16;">
 
       <HBox spacing="10.0" alignment="CENTER_LEFT">
-        <Label text="Buscar:" styleClass="etiqueta-negrita"/>
-        <TextField fx:id="txtBuscar" promptText="Código, RUT o Nombre..." prefWidth="220.0" styleClass="campo-texto"/>
-        <Label text="Estado:" styleClass="etiqueta-negrita"/>
-        <ComboBox fx:id="cbFiltroEstado" prefWidth="150.0" styleClass="campo-texto"/>
+        <Label text="Buscar:" style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+        <TextField fx:id="txtBuscar" promptText="Código, RUT o Nombre..." prefWidth="220.0"
+                   style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5;"/>
+        <Label text="Estado:" style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+        <ComboBox fx:id="cbFiltroEstado" prefWidth="150.0"
+                  style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-border-radius: 5; -fx-background-color: #ffffff;"/>
       </HBox>
 
-      <TableView fx:id="tabla" VBox.vgrow="ALWAYS" styleClass="tabla-equipajes">
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS"
+                 style="-fx-border-color: #e2e8f0; -fx-border-radius: 6;">
         <columns>
           <TableColumn fx:id="colCodigo" text="Código" prefWidth="80.0"/>
           <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90.0"/>
@@ -136,14 +153,16 @@
       </TableView>
 
       <HBox spacing="10.0" alignment="CENTER_LEFT">
-        <Button text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-primario"/>
-        <Button text="Editar" onAction="#onEditar" styleClass="btn-secundario"/>
-        <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-peligro"/>
+        <Button text="Avanzar Estado" onAction="#onAvanzarEstado"
+                style="-fx-background-color: #059669; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 7 14; -fx-cursor: hand;"/>
+        <Button text="Editar" onAction="#onEditar"
+                style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 7 14; -fx-cursor: hand;"/>
+        <Button text="Eliminar" onAction="#onEliminar"
+                style="-fx-background-color: #fee2e2; -fx-text-fill: #b91c1c; -fx-border-color: #fecaca; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 7 14; -fx-cursor: hand;"/>
       </HBox>
     </VBox>
-
   </HBox>
 
-  <!-- BARRA INFERIOR DE MENSAJES -->
-  <Label fx:id="lblMensaje" text="Listo." maxWidth="Infinity" styleClass="barra-mensaje"/>
+  <Label fx:id="lblMensaje" text="" maxWidth="Infinity"
+         style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-padding: 8 12; -fx-background-radius: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 6;"/>
 </VBox>
