@@ -1,0 +1,121 @@
+.root {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.titulo-principal {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.subtitulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+.seccion-titulo {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+.etiqueta {
+    -fx-text-fill: #334155;
+}
+
+.etiqueta-negrita {
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.tarjeta {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+.pildora-cupo {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.campo-texto {
+    -fx-background-radius: 5;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5;
+    -fx-background-color: #ffffff;
+}
+
+.btn-primario {
+    -fx-background-color: #059669;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.btn-secundario {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+
+.btn-peligro {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+
+.barra-mensaje {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+}
+
+.tabla-equipajes {
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+}
+
+
+
+.fila-recibido {
+    -fx-background-color: #f1f5f9;
+}
+
+.fila-custodia {
+    -fx-background-color: #dbeafe;
+}
+
+.fila-listo {
+    -fx-background-color: #fef3c7;
+}
+
+.fila-retirado {
+    -fx-background-color: #dcfce7;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #94a3b8;
+    -fx-text-fill: #ffffff;
+}
