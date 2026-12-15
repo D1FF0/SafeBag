@@ -153,7 +153,7 @@ public class EquipajeMysqlDAO implements EquipajeDAO {
         String sql = """
                 UPDATE equipaje
                 SET id_tipo = ?, id_cliente = ?, descripcion = ?, peso = ?, horas_custodia = ?, estado = ?,
-                    tiene_candado = ?, compartimientos = ?, tamano = ?, tiene_ruedas = ?,
+                    tiene_candado = ?, compartimentos = ?, tamano = ?, tiene_ruedas = ?,
                     categoria = ?, es_fragil = ?
                 WHERE codigo = ?
                 """;
@@ -219,7 +219,7 @@ public class EquipajeMysqlDAO implements EquipajeDAO {
     private Equipaje leerEquipaje(ResultSet fila) throws SQLException
     {
         Cliente cliente = new Cliente(fila.getString("id_cliente"),
-                fila.getString("nombre"), fila.getString("Telefono"));
+                fila.getString("nombre"), fila.getString("telefono"));
 
         String codigo = fila.getString("codigo");
         String descripcion = fila.getString("descripcion");
